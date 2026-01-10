@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/users")
-@PreAuthorize("hasRole('User')")
+@PreAuthorize("hasRole('USER')")
 public class UserController {
     private final UserService userService;
 
