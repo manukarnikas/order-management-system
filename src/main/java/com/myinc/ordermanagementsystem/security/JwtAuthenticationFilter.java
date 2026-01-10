@@ -26,6 +26,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getRequestURI();
+
+        // Public endpoints
+        return path.startsWith("/api/auth");
+    }
+
+    @Override
     protected void doFilterInternal(
         HttpServletRequest request,
         @NonNull HttpServletResponse response,
@@ -35,22 +43,40 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
 
         if(header==null || !header.startsWith("Bearer ")){
-           return;
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("""
+                {
+                  "error": "Authorization token is missing"
+                }
+            """);
+            return;
         }
 
         String token = header.substring(7);
-        Claims claim = this.jwtService.parseToken(token);
 
-        String username = claim.getSubject();
-        String role = claim.get("role", String.class);
+        try{
+            Claims claim = this.jwtService.parseToken(token);
 
-        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
-                username,
-                null,
-                List.of(new SimpleGrantedAuthority(role))
-        );
+            String username = claim.getSubject();
+            String role = claim.get("role", String.class);
 
-        SecurityContextHolder.getContext().setAuthentication(authentication);
-        filterChain.doFilter(request,response);
+            UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+                    username,
+                    null,
+                    List.of(new SimpleGrantedAuthority(role))
+            );
+
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+            filterChain.doFilter(request,response);
+        } catch (Exception ex) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("""
+                {
+                  "error": "Invalid or expired token"
+                }
+            """);
+        }
     }
 }

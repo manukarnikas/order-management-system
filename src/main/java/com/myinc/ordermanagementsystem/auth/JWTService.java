@@ -12,7 +12,7 @@ import java.util.Date;
 @Service
 public class JWTService {
 
-    private static final String SECRET_KEY = "aZxedljdewhfjalclsjd";
+    private static final String SECRET_KEY = "sofhshfhodsahfosahdfhdshfdshfkdshfkdshfkdsahkf";
 
     private static final int EXPIRATION_MS = 60 * 60 * 1000;        // 1 hr
 

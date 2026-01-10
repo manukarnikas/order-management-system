@@ -22,14 +22,14 @@ public class ProductController {
     }
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
-    @GetMapping("/all")
+    @GetMapping
     public List<Product> getAll(){
         return this.productService.getAll();
     }
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
-    public Product create(Product product){
+    public Product create(@RequestBody Product product){
         return this.productService.create(product);
     }
 
