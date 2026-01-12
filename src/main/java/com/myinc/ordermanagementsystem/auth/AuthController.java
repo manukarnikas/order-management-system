@@ -31,6 +31,6 @@ public class AuthController {
             throw new RuntimeException("Invalid credentials");
         }
         String token =  jwtService.generateToken(user);
-        return new LoginResponse(token);
+        return new LoginResponse(user.getUsername(), token);
     }
 }

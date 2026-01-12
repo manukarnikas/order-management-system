@@ -22,7 +22,6 @@ public class ProductService {
     }
 
     public List<Product> getAll(){
-
         return this.productRepository.findAll();
     }
 
