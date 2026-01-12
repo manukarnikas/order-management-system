@@ -7,6 +7,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface ProductRepository extends JpaRepository<Product,Long> {
 
+    /**   -- Atomic Update  --    **/
     @Modifying
     @Query("""
     UPDATE Product p
@@ -18,5 +19,8 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
             @Param("productId") Long productId,
             @Param("quantity") int quantity
     );
+    /**    -- End Atomic Update --    **/
+
+
 
 }
