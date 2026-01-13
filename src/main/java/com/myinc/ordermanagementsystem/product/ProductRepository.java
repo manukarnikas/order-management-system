@@ -1,9 +1,13 @@
 package com.myinc.ordermanagementsystem.product;
 
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+
+import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product,Long> {
 
@@ -22,5 +26,10 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
     /**    -- End Atomic Update --    **/
 
 
+    /** --- pessimistic locking -- **/
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT p FROM Product p WHERE p.id = :id")
+    Optional<Product> findByIdPessimisticLocking(Long id);        // Pessimistic locking locks at read time
+    /** -- end pessimistic locking -- **/
 
 }
