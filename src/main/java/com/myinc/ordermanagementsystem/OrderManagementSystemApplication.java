@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class OrderManagementSystemApplication {
 
     public static void main(String[] args) {
+        System.out.println("APP STARTED");
         SpringApplication.run(OrderManagementSystemApplication.class, args);
     }
 
