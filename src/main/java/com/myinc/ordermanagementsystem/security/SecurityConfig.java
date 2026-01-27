@@ -8,7 +8,6 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
@@ -17,11 +16,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
-    private final CustomJwtOAuthConverter oauthConverter;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtFilter, CustomJwtOAuthConverter oauthConverter){
+    public SecurityConfig(JwtAuthenticationFilter jwtFilter){
         this.jwtFilter = jwtFilter;
-        this.oauthConverter = oauthConverter;
     }
 
     @Bean
@@ -45,10 +42,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/orders/**").hasRole("USER")
                         .anyRequest().authenticated()
                 )
-                .oauth2ResourceServer(oauth2 ->
-                        oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(oauthConverter))
-                )
-                .addFilterAfter(jwtFilter, BearerTokenAuthenticationFilter.class);
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

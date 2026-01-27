@@ -40,13 +40,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
 
-        // skip if already authenticated in previous oauth pipeline in security config
-        if (SecurityContextHolder.getContext().getAuthentication() != null) {
-            filterChain.doFilter(request, response);
-            return;
-        }
-
-        // parse app token
         String header = request.getHeader("Authorization");
 
         if(header==null || !header.startsWith("Bearer ")){
