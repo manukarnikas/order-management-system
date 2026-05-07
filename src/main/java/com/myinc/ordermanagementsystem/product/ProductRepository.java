@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product,Long> {
 
-    /**   -- Atomic Update  --    **/
+    /**   -- Atomic Update: used here for concurrency protection. Different from atomicity (all or nothing) which @transactional provides --    **/
     @Modifying
     @Query("""
     UPDATE Product p

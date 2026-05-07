@@ -21,7 +21,7 @@ public class OrderService {
         this.productRepository = productRepository;
     }
 
-    /** -- Atomic update -- **/
+    /** -- Atomicity -- **/
     @Transactional
     public OrderResponse placeOrder(Long productId, String username, int quantity){
         int updated = this.productRepository.decrementStockIfAvailable(productId,quantity);
@@ -40,7 +40,8 @@ public class OrderService {
         this.orderRepository.save(order);
         return new OrderResponse("Order Created Successfully!");
     }
-    /** -- End Atomic update -- **/
+    /** -- End Atomicity
+     *  -- **/
 
 
     /** -- Optimistic Locking -- **/
